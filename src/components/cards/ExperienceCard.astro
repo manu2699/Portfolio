@@ -3,42 +3,61 @@ const experiences = [
   {
     role: "Senior Software Engineer",
     company: "Superops",
-    date: "Jan 2026 - Present",
-    description: "Working on RMM Platform",
+    date: "Jan 2026 — Present",
+    description: "Working on the RMM platform.",
+    current: true,
   },
   {
-    role: "Software engineer",
+    role: "Software Engineer",
     company: "Tekion",
-    date: "Oct 2024 - Jan 2026",
-    description: "Worked on Data platform",
+    date: "Oct 2024 — Jan 2026",
+    description: "Worked on the data platform.",
   },
   {
-    role: "Software engineer",
+    role: "Software Engineer",
     company: "Kissflow",
-    date: "Feb 2021 - Oct 2024",
-    description: "Worked on low-code platform",
+    date: "Feb 2021 — Oct 2024",
+    description: "Worked on the low-code platform.",
   },
 ];
 ---
 
-<div class="card">
-  <h5>Experience</h5>
-  <div
-    class="mx-1 mt-4 border-l-[1.5px] border-primary border-dashed flex flex-col gap-4 pl-7 p-2 overflow-visible"
-  >
+<section class="card" aria-labelledby="exp-title">
+  <div class="flex items-center justify-between">
+    <span class="eyebrow"><span class="idx">01</span> / Experience</span>
+    <span class="font-mono text-[0.7rem] text-muted-foreground">5+ yrs</span>
+  </div>
+  <h2 id="exp-title" class="sr-only">Experience</h2>
+
+  <ol class="mt-6 relative">
     {
-      experiences.map((experience, index) => (
-        <div class="overflow-visible">
-          <span class="relative flex flex-wrap items-center mb-1 text-base">
-            <span class="absolute left-[-33px] size-2 bg-secondary ring-2 ring-primary" />
-            {experience.role}
-            <span class="ml-1">@ {experience.company}</span>
-          </span>
-          <time class="block mb-1 text-sm font-normal second-font text-gray-500">
-            {experience.date}
-          </time>
-        </div>
+      experiences.map((exp, i) => (
+        <li class="relative grid grid-cols-[1.25rem_1fr] gap-x-4 pb-6 last:pb-0">
+          {i < experiences.length - 1 && (
+            <span
+              class="absolute left-[0.6rem] top-4 bottom-0 border-l-[1.5px] border-dashed border-primary/70"
+              aria-hidden="true"
+            />
+          )}
+          <span
+            class:list={[
+              "relative mt-[0.45rem] ml-[0.3rem] size-2.5 ring-2 ring-primary",
+              exp.current ? "bg-secondary" : "bg-card",
+            ]}
+            aria-hidden="true"
+          />
+          <div>
+            <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+              <h3 class="text-[1.05rem] font-medium">
+                {exp.role} <span class="text-muted-foreground">@</span>{" "}
+                <span class="text-primary">{exp.company}</span>
+              </h3>
+              <time class="font-mono text-xs text-muted-foreground whitespace-nowrap">{exp.date}</time>
+            </div>
+            <p class="mt-1 text-sm text-muted-foreground">{exp.description}</p>
+          </div>
+        </li>
       ))
     }
-  </div>
-</div>
+  </ol>
+</section>

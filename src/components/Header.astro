@@ -4,19 +4,45 @@ import { ThemeToggle } from "./solid/ThemeToggle.tsx";
 import Logo from "../assets/logo.svg";
 ---
 
-<header class="fixed w-full px-4 py-2 z-10 backdrop-blur-xl">
-  <div class="mx-auto max-w-4xl">
-    <nav class="flex items-center justify-between">
-      <div class="font-bold text-lg">
-        <a href="/">
-          <Logo width={46} height={46} fill="currentColor" />
-        </a>
-      </div>
-      <div class="flex items-center gap-4">
+<header
+  id="site-header"
+  class="fixed inset-x-0 top-0 z-20 transition-[background-color,border-color,box-shadow] duration-300 border-b border-dashed border-transparent"
+>
+  <div class="mx-auto max-w-5xl px-5">
+    <nav class="flex h-16 items-center justify-between" aria-label="Primary">
+      <a href="/" class="flex items-center gap-3 group text-primary" aria-label="Maneesh — home">
+        <Logo width={34} height={37} fill="currentColor" class="transition-transform duration-300 group-hover:-rotate-6" />
+        <span class="hidden sm:flex flex-col leading-none text-foreground">
+          <span class="second-font font-semibold text-[0.95rem]">Maneesh</span>
+          <span class="font-mono text-[0.65rem] uppercase tracking-[0.14em] text-muted-foreground mt-1">Software Engineer</span>
+        </span>
+      </a>
+      <div class="flex items-center gap-1 sm:gap-2">
         <HeaderLink href="/">Home</HeaderLink>
-        <HeaderLink href="/blog">Blogs</HeaderLink>
+        <HeaderLink href="/blog">Blog</HeaderLink>
+        <span class="mx-1 h-5 border-l border-dashed border-border" aria-hidden="true"></span>
         <ThemeToggle client:load />
       </div>
     </nav>
   </div>
 </header>
+
+<script>
+  // Give the header a surface once the page scrolls
+  const header = document.getElementById("site-header");
+  const onScroll = () => {
+    const scrolled = window.scrollY > 8;
+    header?.classList.toggle("is-scrolled", scrolled);
+  };
+  onScroll();
+  window.addEventListener("scroll", onScroll, { passive: true });
+</script>
+
+<style>
+  #site-header.is-scrolled {
+    background-color: color-mix(in oklch, var(--color-background) 82%, transparent);
+    backdrop-filter: blur(14px) saturate(1.4);
+    -webkit-backdrop-filter: blur(14px) saturate(1.4);
+    border-bottom-color: var(--color-border);
+  }
+</style>

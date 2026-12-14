@@ -1,6 +1,5 @@
 import { createSignal, onMount } from "solid-js";
 import { HeartIcon } from "@/icons/solid/heart.tsx";
-import { Motion } from "solid-motionone";
 import { ViewIcon } from "@/icons/solid/view";
 
 interface BlogMetricsProps {
@@ -64,22 +63,27 @@ export const BlogMetrics = (props: BlogMetricsProps) => {
   });
 
   return (
-    <div class="flex items-center gap-4">
-      <div class="flex items-center gap-2">
-        <ViewIcon size={24} />
-        <span class="text font-medium">
-          {views() === null ? "..." : views()}
+    <div class="flex items-center gap-2 normal-case tracking-normal">
+      <span class="inline-flex items-center gap-1.5 px-2 py-1" title="Views">
+        <ViewIcon size={16} />
+        <span class="font-medium tabular-nums">
+          {views() === null ? "…" : views()}
         </span>
-      </div>
-      
-      <div class="flex flex-col items-center group">
-        <div class="flex items-center space-x-2">
-          <HeartIcon size={24} isLiked={isLiked()} onClick={handleLike}/>
-          <span class="text font-medium">
-            {likes() === null ? "..." : likes()}
-          </span>
-        </div>
-      </div>
+        <span class="sr-only">views</span>
+      </span>
+      <button
+        type="button"
+        onClick={handleLike}
+        disabled={isLiked()}
+        aria-pressed={isLiked()}
+        aria-label={isLiked() ? "You liked this post" : "Like this post"}
+        class="inline-flex items-center gap-1.5 border border-dashed border-border px-2 py-1 transition-colors enabled:cursor-pointer enabled:hover:border-red-400 enabled:hover:text-red-500 disabled:border-red-300/60 disabled:text-red-500"
+      >
+        <HeartIcon size={16} isLiked={isLiked()} />
+        <span class="font-medium tabular-nums">
+          {likes() === null ? "…" : likes()}
+        </span>
+      </button>
     </div>
   );
 };

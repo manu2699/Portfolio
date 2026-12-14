@@ -12,7 +12,7 @@ export const HeartIcon = (props: HeartIconProps) => {
   return (
     <div
       class={props.class}
-      style={{ width: `${size}px`, height: `${size}px`, cursor: "pointer", overflow: "visible" }}
+      style={{ width: `${size}px`, height: `${size}px`, overflow: "visible" }}
       {...props}
     >
       <svg

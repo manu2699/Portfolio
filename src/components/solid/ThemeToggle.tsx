@@ -1,60 +1,44 @@
 import { createSignal, onMount, Show } from "solid-js";
-// import { Motion } from 'solid-motionone';
 
 import { MoonIcon, SunIcon } from "@/icons/solid";
 
-export const ThemeToggle = () => {
-  const [theme, setTheme] = createSignal("light");
+type Theme = "light" | "dark";
 
-  const updateTheme = (newTheme: "light" | "dark") => {
-    if (newTheme === "dark") {
-      document.documentElement.classList.add("dark");
-    } else {
-      document.documentElement.classList.remove("dark");
-    }
+export const ThemeToggle = () => {
+  const [theme, setTheme] = createSignal<Theme>("light");
+
+  const updateTheme = (newTheme: Theme, persist = true) => {
+    document.documentElement.classList.toggle("dark", newTheme === "dark");
     setTheme(newTheme);
-    localStorage.setItem("theme", newTheme);
-    const event = new CustomEvent("themeChange", {
-      detail: { theme: newTheme },
-    });
-    document.dispatchEvent(event);
+    if (persist) localStorage.setItem("theme", newTheme);
+    document.dispatchEvent(
+      new CustomEvent("themeChange", { detail: { theme: newTheme } }),
+    );
   };
 
   onMount(() => {
-    let initialTheme: "light" | "dark" = "light";
-    const locallySavedTheme = localStorage.getItem("theme");
-    if (
-      locallySavedTheme === "dark" ||
-      (!("theme" in localStorage) &&
-        window.matchMedia("(prefers-color-scheme: dark)").matches)
-    ) {
-      initialTheme = "dark";
-    }
-    updateTheme(initialTheme);
+    // The inline head script already applied the class; just sync state.
+    setTheme(
+      document.documentElement.classList.contains("dark") ? "dark" : "light",
+    );
   });
 
-  const toggleTheme = () => {
-    const newTheme = theme() === "light" ? "dark" : "light";
-    updateTheme(newTheme);
-  };
+  const toggleTheme = () =>
+    updateTheme(theme() === "light" ? "dark" : "light");
 
   return (
-    <button onClick={toggleTheme}>
+    <button
+      type="button"
+      onClick={toggleTheme}
+      aria-label={`Switch to ${theme() === "light" ? "dark" : "light"} theme`}
+      title={`Switch to ${theme() === "light" ? "dark" : "light"} theme`}
+      class="inline-flex size-9 items-center justify-center border border-dashed border-transparent transition-colors hover:border-border hover:bg-card cursor-pointer"
+    >
       <Show
-        when={theme() == "light"}
-        fallback={
-          <SunIcon
-            strokeColor="var(--color-secondary)"
-            size={20}
-            class="hover:cursor-pointer"
-          />
-        }
+        when={theme() === "light"}
+        fallback={<SunIcon strokeColor="var(--color-secondary)" size={18} />}
       >
-        <MoonIcon
-          strokeColor="var(--color-secondary)"
-          size={20}
-          class="hover:cursor-pointer"
-        />
+        <MoonIcon strokeColor="var(--color-primary)" size={18} />
       </Show>
     </button>
   );
