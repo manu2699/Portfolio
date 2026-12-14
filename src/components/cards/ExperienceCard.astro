@@ -1,11 +1,22 @@
 ---
-const experiences = [
+const experiences: {
+  role: string;
+  company: string;
+  date: string;
+  description?: string;
+  current?: boolean;
+}[] = [
+  {
+    role: "Senior Software Engineer",
+    company: "Ospra",
+    date: "Apr 2026 - Present",
+    current: true,
+  },
   {
     role: "Senior Software Engineer",
     company: "Superops",
-    date: "Jan 2026 - Present",
-    description: "Working on the RMM platform.",
-    current: true,
+    date: "Jan 2026 - Apr 2026",
+    description: "Worked on the RMM platform.",
   },
   {
     role: "Software Engineer",
@@ -54,7 +65,7 @@ const experiences = [
               </h3>
               <time class="font-mono text-xs text-muted-foreground whitespace-nowrap">{exp.date}</time>
             </div>
-            <p class="mt-1 text-sm text-muted-foreground">{exp.description}</p>
+            {exp.description && <p class="mt-1 text-sm text-muted-foreground">{exp.description}</p>}
           </div>
         </li>
       ))
