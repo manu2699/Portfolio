@@ -1,28 +1,75 @@
 ---
 import { type CollectionEntry } from "astro:content";
+import { ArrowLeft } from "@lucide/astro";
 import FormattedDate from "../components/FormattedDate.astro";
 import Layout from "./Layout.astro";
 import { BlogMetrics } from "../components/solid/BlogMetrics";
 
-type Props = CollectionEntry<"blog">["data"] & { slug: string };
+type Props = CollectionEntry<"blog">["data"] & { slug: string; minutes: number };
 
-const { title, description, pubDate, slug } = Astro.props;
+const { title, description, pubDate, updatedDate, slug, minutes } = Astro.props;
 ---
 
-<Layout title={title} description={description}>
+<Layout title={`${title} | Maneesh`} description={description} narrow>
+  <div id="read-progress" aria-hidden="true"></div>
   <article>
-    <header class="mb-8">
-      <h1 class="text-4xl font-bold">{title}</h1>
-      <p class="text-gray-500 dark:text-gray-400 mt-2">{description}</p>
+    <a href="/blog" class="group inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-primary transition-colors">
+      <ArrowLeft class="size-4 transition-transform group-hover:-translate-x-0.5" aria-hidden="true" /> All posts
+    </a>
+
+    <header class="mt-6 mb-10">
+      <h1 class="text-[2.2rem] md:text-5xl font-semibold leading-[1.08]">{title}</h1>
+      <p class="mt-4 text-lg text-muted-foreground">{description}</p>
       <div
-        class="mt-4 flex gap-6 items-center justify-between border-y border-gray-100 dark:border-gray-800 py-4 px-2 text-sm text-gray-400"
+        class="mt-8 flex flex-wrap items-center justify-between gap-4 border-y border-dashed border-border py-3 font-mono text-xs uppercase tracking-wider text-muted-foreground"
       >
-        <FormattedDate date={pubDate} />
+        <span class="flex items-center gap-3">
+          <FormattedDate date={pubDate} />
+          <span aria-hidden="true">·</span>
+          <span>{minutes} min read</span>
+          {updatedDate && (<><span aria-hidden="true">·</span><span>Updated <FormattedDate date={updatedDate} /></span></>)}
+        </span>
         <BlogMetrics client:load slug={slug} />
       </div>
     </header>
-    <div class="prose dark:prose-invert max-w-none">
+
+    <div class="prose">
       <slot />
     </div>
+
+    <footer class="mt-16 card flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
+      <div>
+        <p class="second-font text-lg font-medium">Thanks for reading!</p>
+        <p class="text-sm text-muted-foreground">If this helped, tap the heart above, or say hi.</p>
+      </div>
+      <div class="flex gap-3">
+        <a href="/blog" class="btn btn-ghost">More posts</a>
+        <a href="mailto:maneeshvijaykar@gmail.com" class="btn btn-primary">Say hello</a>
+      </div>
+    </footer>
   </article>
 </Layout>
+
+<script>
+  const bar = document.getElementById("read-progress");
+  const update = () => {
+    const h = document.documentElement;
+    const max = h.scrollHeight - h.clientHeight;
+    bar?.style.setProperty("--p", String(max > 0 ? h.scrollTop / max : 0));
+  };
+  update();
+  window.addEventListener("scroll", update, { passive: true });
+  window.addEventListener("resize", update);
+</script>
+
+<style>
+  #read-progress {
+    position: fixed;
+    inset: 0 0 auto 0;
+    height: 3px;
+    z-index: 30;
+    background: var(--color-primary);
+    transform-origin: left;
+    transform: scaleX(var(--p, 0));
+  }
+</style>

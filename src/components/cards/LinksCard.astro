@@ -1,42 +1,36 @@
 ---
-import { Mail } from "@lucide/astro";
+import { Mail, ArrowUpRight } from "@lucide/astro";
 
 import Github from "@/assets/github.svg";
 import Linkedin from "@/assets/linkedin.svg";
 
-// import { MailIcon } from "@/icons/solid";
-// import { GithubIcon } from "@/icons/react/github";
-// import { LinkedinIcon } from "@/icons/react/linkedin";
-
 const links = [
-  {
-    href: "https://github.com/manu2699",
-    title: "GitHub",
-  },
-  {
-    href: "https://www.linkedin.com/in/manuvk/",
-    title: "LinkedIn",
-  },
-  {
-    href: "mailto:maneeshvijaykar@gmail.com",
-    title: "Email",
-  },
+  { href: "https://github.com/manu2699", title: "GitHub", handle: "@manu2699", icon: "github" },
+  { href: "https://www.linkedin.com/in/manuvk/", title: "LinkedIn", handle: "in/manuvk", icon: "linkedin" },
+  { href: "mailto:maneeshvijaykar@gmail.com", title: "Email", handle: "Say hello", icon: "mail" },
 ];
 ---
 
-<div class="flex h-full w-full flex-col gap-3 justify-between items-center">
+<nav aria-label="Social links" class="grid grid-cols-3 gap-3">
   {
     links.map((link) => (
       <a
         href={link.href}
-        target="_blank"
-        rel="noopener noreferrer"
-        class="card w-full h-full p-2 flex justify-center items-center hover:bg-accent cursor-pointer transition-[color] duration-700 ease-in-out"
+        {...(link.icon !== "mail" ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+        class="card card-interactive group !p-3 flex flex-col items-start justify-between gap-4 !h-auto"
+        aria-label={`${link.title}: ${link.handle}`}
       >
-        {link.title === "GitHub" && <Github size={20} />}
-        {link.title === "LinkedIn" && <Linkedin size={20} />}
-        {link.title === "Email" && <Mail size={20} />}
+        <span class="flex w-full items-start justify-between text-primary">
+          {link.icon === "github" && <Github class="size-5" aria-hidden="true" />}
+          {link.icon === "linkedin" && <Linkedin class="size-5" aria-hidden="true" />}
+          {link.icon === "mail" && <Mail class="size-5" aria-hidden="true" />}
+          <ArrowUpRight class="size-4 text-muted-foreground nudge group-hover:text-primary" aria-hidden="true" />
+        </span>
+        <span class="leading-tight">
+          <span class="block second-font text-sm font-medium">{link.title}</span>
+          <span class="block text-[0.7rem] text-muted-foreground truncate">{link.handle}</span>
+        </span>
       </a>
     ))
   }
-</div>
+</nav>

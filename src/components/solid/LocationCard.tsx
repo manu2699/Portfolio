@@ -1,6 +1,8 @@
 import { createSignal, onMount, onCleanup, createEffect } from "solid-js";
 import maplibregl from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
+import mapLight from "@/assets/map_light.png";
+import mapDark from "@/assets/map_dark.png";
 
 const CHENNAI_CENTER: [number, number] = [80.2707, 13.0827];
 const ZOOM_LEVEL = 12;
@@ -16,15 +18,25 @@ export const LocationCard = () => {
   let map: maplibregl.Map | undefined;
 
   const [theme, setTheme] = createSignal("light");
+  const [loaded, setLoaded] = createSignal(false);
+  const [time, setTime] = createSignal("");
+
+  const updateTime = () =>
+    setTime(
+      new Intl.DateTimeFormat("en-US", {
+        hour: "numeric",
+        minute: "2-digit",
+        timeZone: "Asia/Kolkata",
+      }).format(new Date()),
+    );
 
   onMount(() => {
-    // Get initial theme
-    const locallySavedTheme = localStorage.getItem("theme");
-    if (locallySavedTheme) {
-      setTheme(locallySavedTheme);
-    } else if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
-      setTheme("dark");
-    }
+    // The head script has already resolved the theme onto <html>
+    setTheme(
+      document.documentElement.classList.contains("dark") ? "dark" : "light",
+    );
+    updateTime();
+    const clock = window.setInterval(updateTime, 30_000);
 
     // Listen for theme changes
     const handleThemeChange = (event: Event) => {
@@ -44,6 +56,7 @@ export const LocationCard = () => {
         interactive: false,
         attributionControl: false,
       });
+      map.on("load", () => setLoaded(true));
 
       const markerEl = document.createElement("div");
       markerEl.className = "location-marker";
@@ -59,6 +72,7 @@ export const LocationCard = () => {
 
     onCleanup(() => {
       document.removeEventListener("themeChange", handleThemeChange);
+      window.clearInterval(clock);
       if (map) {
         map.remove();
       }
@@ -75,12 +89,28 @@ export const LocationCard = () => {
   });
 
   return (
-    <div class="card p-0">
-      <div class="w-full h-full relative overflow-hidden rounded-[var(--radius-lg)]">
-        <div ref={mapContainer} class="w-full h-full min-h-[200px]" />
-        <span class="absolute bottom-2 left-0 right-0 text-center text-sm backdrop-blur-md bg-background/50 mx-4 py-1 px-2 rounded-md">
-          Chennai, India
-        </span>
+    <div class="card !p-0 h-full">
+      <div class="relative h-full min-h-[11rem] w-full overflow-hidden">
+        {/* Static snapshot shown until (or if) live tiles load */}
+        <img
+          src={theme() === "dark" ? mapDark.src : mapLight.src}
+          alt=""
+          aria-hidden="true"
+          class="absolute inset-0 h-full w-full object-cover transition-opacity duration-500"
+          classList={{ "opacity-0": loaded() }}
+        />
+        <div
+          ref={mapContainer}
+          class="absolute inset-0 transition-opacity duration-500"
+          classList={{ "opacity-0": !loaded() }}
+        />
+        <div class="pointer-events-none absolute inset-x-3 bottom-3 flex items-center justify-between gap-2 border border-dashed border-border bg-card/85 px-3 py-1.5 text-xs backdrop-blur-md">
+          <span class="flex items-center gap-1.5 second-font font-medium text-foreground">
+            <span class="size-1.5 bg-primary" aria-hidden="true" />
+            Chennai, India
+          </span>
+          <span class="font-mono text-muted-foreground">{time()} IST</span>
+        </div>
       </div>
 
       <style>{`
@@ -130,6 +160,7 @@ export const LocationCard = () => {
         .maplibregl-canvas {
           border-radius: var(--radius-lg);
         }
+        .maplibregl-map { position: absolute; inset: 0; }
       `}</style>
     </div>
   );

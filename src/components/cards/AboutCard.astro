@@ -1,19 +1,51 @@
 ---
 import { Image } from "astro:assets";
+import { ArrowRight, Mail } from "@lucide/astro";
 import Face from "@/assets/face.png";
 ---
 
-<div class="card p-7">
-  <div class="flex justify-between items-center w-full gap-8 mb-2 py-2">
-    <div class="h-full self-center">
-      <h3 class="!mb-0 text-primary">Maneesh</h3>
-      <p class="second-font !mb-0">Software Engineer</p>
+<section class="card flex flex-col justify-between gap-8 !p-7 md:!p-9" aria-labelledby="hero-title">
+  <div class="flex items-start justify-between gap-6">
+    <div>
+      <span class="eyebrow">
+        <span class="relative inline-flex size-2">
+          <span class="absolute inline-flex size-full animate-ping rounded-full bg-primary opacity-60"></span>
+          <span class="relative inline-flex size-2 rounded-full bg-primary"></span>
+        </span>
+        Senior SWE @ Ospra
+      </span>
+      <h1 id="hero-title" class="mt-4 text-[2.6rem] md:text-[3.4rem] font-semibold leading-[1.02]">
+        Hi, I'm <span class="text-primary">Maneesh</span><span class="text-secondary">.</span>
+      </h1>
+      <p class="second-font mt-2 text-lg md:text-xl text-muted-foreground">
+        Frontend-heavy full-stack engineer.
+      </p>
     </div>
-    <Image src={Face} alt="Maneesh" class="w-[4rem]" />
+    <div class="relative shrink-0">
+      <div class="absolute inset-0 translate-x-1.5 translate-y-1.5 bg-secondary" aria-hidden="true"></div>
+      <Image
+        src={Face}
+        alt="Illustrated portrait of Maneesh"
+        class="relative w-20 md:w-24 border border-dashed border-border bg-accent p-1.5"
+        widths={[96, 192]}
+        sizes="96px"
+        loading="eager"
+      />
+    </div>
   </div>
-  <p class="text-justify">
-    👋🏻 Hey there! I'm a software engineer specializing in frontend-heavy
-    full-stack development — building fast, reliable web apps with modern
-    JavaScript tooling, thoughtful UX, and the velocity of an agentic workflow.
+
+  <p class="max-w-[58ch] text-[1.05rem] leading-relaxed">
+    I build fast, reliable web apps with modern JavaScript tooling, thoughtful
+    UX, and the velocity of an agentic workflow. From pixel-level interface
+    details to the APIs behind them.
   </p>
-</div>
+
+  <div class="flex flex-wrap items-center gap-3">
+    <a href="mailto:maneeshvijaykar@gmail.com" class="btn btn-primary group flex-1 sm:flex-none">
+      <Mail class="size-4" aria-hidden="true" /> Get in touch
+    </a>
+    <a href="#projects" class="btn btn-ghost group flex-1 sm:flex-none">
+      See my work <ArrowRight class="size-4 nudge-x" aria-hidden="true" />
+    </a>
+  </div>
+</section>

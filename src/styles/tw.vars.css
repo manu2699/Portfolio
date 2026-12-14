@@ -26,8 +26,9 @@
   --input: oklch(0.9461 0 0);
   --ring: oklch(0.6438 0.1412 238.993);
 
-  --font-sans: "Synonym", sans-serif;
-  --font-sans-secondary: "Chillax", sans-serif;
+  --font-sans: "Synonym", ui-sans-serif, system-ui, sans-serif;
+  --font-sans-secondary: "Chillax", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
   /* --font-serif: Lora, serif;
   --font-mono: Roboto Mono, monospace; */
 
@@ -83,8 +84,8 @@
   --input: oklch(0.3359 0.0077 59.4197);
   --ring: oklch(0.7732 0.1126 228.4752);
 
-  --font-sans: "Synonym", sans-serif;
-  --font-sans-secondary: "Chillax", sans-serif;
+  --font-sans: "Synonym", ui-sans-serif, system-ui, sans-serif;
+  --font-sans-secondary: "Chillax", ui-sans-serif, system-ui, sans-serif;
 
   /*--radius: 0rem;*/
   --shadow-x: 1px;
@@ -131,11 +132,12 @@
   --color-ring: var(--ring);
 
   --font-sans: var(--font-sans);
+  --font-display: var(--font-sans-secondary);
   --font-mono: var(--font-mono);
   --font-serif: var(--font-serif);
 
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
+  --radius-sm: max(0px, calc(var(--radius) - 4px));
+  --radius-md: max(0px, calc(var(--radius) - 2px));
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
 

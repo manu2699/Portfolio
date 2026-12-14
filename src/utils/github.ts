@@ -22,7 +22,8 @@ export async function getGithubRepos(): Promise<Map<string, GithubRepo>> {
   try {
     const response = await fetch(`${GITHUB_API_URL}/users/${GITHUB_USER}/repos?sort=pushed&per_page=100`, {
       headers: {
-        Authorization: `Bearer ${GITHUB_TOKEN}`,
+        // Only authenticate when a token is configured; "Bearer undefined" gets a 401
+        ...(GITHUB_TOKEN ? { Authorization: `Bearer ${GITHUB_TOKEN}` } : {}),
         "X-GitHub-Api-Version": "2022-11-28",
         Accept: "application/vnd.github+json",
       },

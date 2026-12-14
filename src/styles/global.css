@@ -1,25 +1,63 @@
-@import url("https://api.fontshare.com/v2/css?f[]=synonym@400,600,700&f[]=chillax@300,400,600,700&display=swap");
+@import url("https://api.fontshare.com/v2/css?f[]=synonym@400,600,700&f[]=chillax@300,400,500,600,700&display=swap");
 
 @import "tailwindcss";
 @import "./tw.vars.css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ---------- Base ---------- */
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
+  -webkit-text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
 
 body {
   margin: 0;
   padding: 0;
   font-family: var(--font-sans);
   background-color: var(--color-background);
+  /* Blueprint paper: a faint dotted grid that echoes the dashed cards */
+  background-image: radial-gradient(
+    color-mix(in oklch, var(--color-border) 70%, transparent) 1px,
+    transparent 1px
+  );
+  background-size: 22px 22px;
+  background-attachment: fixed;
   text-align: left;
   word-wrap: break-word;
   overflow-wrap: break-word;
   color: var(--color-foreground);
   font-size: 16px;
   line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--color-secondary);
+  color: var(--color-secondary-foreground);
 }
 
 .second-font {
   font-family: var(--font-sans-secondary);
 }
 
+@layer base {
 h1,
 h2,
 h3,
@@ -27,34 +65,16 @@ h4,
 h5,
 h6 {
   margin: 0;
-  margin-bottom: 0.5rem;
   font-family: var(--font-sans-secondary);
-  line-height: 1.2;
+  line-height: 1.15;
   font-weight: 500;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
 }
 
 p {
   margin: 0;
-  font-size: 1rem;
-}
-
-h1 {
-  font-size: 3.052em;
-}
-h2 {
-  font-size: 2.441em;
-}
-h3 {
-  font-size: 1.953em;
-}
-h4 {
-  font-size: 1.563em;
-}
-h5 {
-  font-size: 1.25em;
-}
-h6 {
-  font-size: 1em;
+  text-wrap: pretty;
 }
 
 strong,
@@ -63,145 +83,298 @@ b {
 }
 
 a {
-  color: var(--color-primary);
-}
-a:hover {
-  text-decoration: underline var(--color-secondary);
-}
-
-p {
-  margin-bottom: 1em;
-}
-
-textarea {
-  width: 100%;
-  font-size: 16px;
-}
-
-input {
-  font-size: 16px;
-}
-
-table {
-  width: 100%;
+  color: inherit;
+  text-decoration: none;
 }
 
 img {
   max-width: 100%;
   height: auto;
-  border-radius: 8px;
 }
 
-code {
-  padding: 2px 5px;
-  background-color: rgb(var(--gray-light));
-  border-radius: 2px;
 }
 
-pre {
-  padding: 16px;
-  margin-block: 4px 8px;
-  code {
-    all: unset;
-    font-size: 0.9em;
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-    .line {
-      text-wrap: auto;
-    }
-  }
-}
-
-blockquote {
-  border-left: 4px solid var(--accent);
-  padding: 0 0 0 20px;
-  margin: 0px;
-  font-size: 1.333em;
-}
-
-.prose ul,
-.prose ol {
-  margin: 1em 0;
-  padding-left: 1.5em;
-  list-style-position: outside;
-  list-style-type: unset;
-}
-
-.prose li {
-  display: list-item !important;
-  list-style-type: disc !important;
-  margin: 0.25em 0;
+/* Sharp, dashed focus ring that matches the card language */
+:focus-visible {
+  outline: 2px dashed var(--color-primary);
+  outline-offset: 3px;
 }
 
 hr {
   border: none;
-  border-top: 1px solid rgb(var(--gray-light));
+  border-top: 1px dashed var(--color-border);
 }
 
+/* ---------- Components ---------- */
+
 @layer components {
+  /* The signature "blueprint" card: dashed border + crosshair corners */
   .card {
+    --card-pad-y: calc(var(--spacing) * 6);
+    --card-pad-x: calc(var(--spacing) * 7);
     background-color: var(--card);
-    padding: calc(var(--spacing) * 6) calc(var(--spacing) * 8);
+    padding: var(--card-pad-y) var(--card-pad-x);
     box-shadow: var(--shadow-xs);
     border-radius: var(--radius-lg);
     height: 100%;
     border: 1px dashed var(--color-border);
     position: relative;
-    &::before {
-      content: "+";
-      position: absolute;
-      font-size: 1.35rem;
-      top: -20px;
-      left: -6px;
-      color: var(--color-border);
-    }
+    transition:
+      border-color 0.25s ease,
+      box-shadow 0.25s ease,
+      transform 0.25s ease;
+
+    &::before,
     &::after {
       content: "+";
-      font-size: 1.35rem;
       position: absolute;
-      bottom: -18px;
-      right: -6px;
+      font-size: 1.1rem;
+      line-height: 1;
       color: var(--color-border);
+      font-family: var(--font-mono);
+      pointer-events: none;
+      transition: color 0.25s ease;
+    }
+    &::before {
+      top: -0.6rem;
+      left: -0.38rem;
+    }
+    &::after {
+      bottom: -0.55rem;
+      right: -0.38rem;
     }
   }
-}
 
-@media (max-width: 48rem) {
-  .card {
+  /* Opt-in hover for interactive cards */
+  .card-interactive {
+    cursor: pointer;
+    &:hover,
+    &:focus-within {
+      border-color: var(--color-primary);
+      box-shadow: var(--shadow-lg);
+      &::before,
+      &::after {
+        color: var(--color-primary);
+      }
+    }
+  }
+
+  /* Small uppercase section label, e.g. "01 / Experience" */
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-muted-foreground);
+    line-height: 1;
+  }
+
+  /* Buttons: sharp, keep the palette */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.6rem 1.05rem;
+    font-family: var(--font-sans-secondary);
+    font-weight: 500;
+    font-size: 0.95rem;
+    line-height: 1;
+    border: 1px solid transparent;
+    border-radius: var(--radius-lg);
+    transition:
+      background-color 0.2s ease,
+      color 0.2s ease,
+      border-color 0.2s ease,
+      transform 0.2s ease,
+      box-shadow 0.2s ease;
+    &:active {
+      transform: translateY(1px);
+    }
+  }
+  .btn-primary {
+    background: var(--color-primary);
+    color: var(--color-primary-foreground);
+    box-shadow: 3px 3px 0 0 var(--color-secondary);
+    &:hover {
+      box-shadow: 5px 5px 0 0 var(--color-secondary);
+      transform: translate(-1px, -1px);
+    }
+  }
+  .btn-ghost {
     border: 1px dashed var(--color-border);
-    position: relative;
-    &::before {
-      content: "+";
-      font-size: 1.35rem;
-      position: absolute;
-      top: -20px;
-      left: -6px;
+    color: var(--color-foreground);
+    background: var(--card);
+    &:hover {
+      border-color: var(--color-primary);
+      color: var(--color-primary);
     }
-    &::after {
-      content: "+";
-      font-size: 1.35rem;
-      position: absolute;
-      bottom: -18px;
-      right: -6px;
-    }
+  }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    font-size: 0.75rem;
+    line-height: 1;
+    padding: 0.35rem 0.55rem;
+    background: var(--color-accent);
+    color: var(--color-accent-foreground);
+    border: 1px dashed var(--color-border);
+    border-radius: var(--radius-lg);
+    white-space: nowrap;
+  }
+
+  /* Arrow that nudges on hover of its parent .group */
+  .nudge {
+    transition: transform 0.2s ease;
+  }
+  .group:hover .nudge,
+  .group:focus-visible .nudge {
+    transform: translate(2px, -2px);
+  }
+  .nudge-x {
+    transition: transform 0.2s ease;
+  }
+  .group:hover .nudge-x,
+  .group:focus-visible .nudge-x {
+    transform: translateX(3px);
+  }
+
+  /* Entrance animation, staggered via --d */
+  .reveal {
+    animation: reveal 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation-delay: var(--d, 0ms);
   }
 }
 
-.sr-only {
-  border: 0;
-  padding: 0;
-  margin: 0;
-  position: absolute !important;
-  height: 1px;
-  width: 1px;
-  overflow: hidden;
-  /* IE6, IE7 - a 0 height clip, off to the bottom right of the visible 1px box */
-  clip: rect(1px 1px 1px 1px);
-  /* maybe deprecated but we need to support legacy browsers */
-  clip: rect(1px, 1px, 1px, 1px);
-  /* modern browsers, clip-path works inwards from each corner */
-  clip-path: inset(50%);
-  /* added line to stop words getting smushed together (as they go onto separate lines and some screen readers do not understand line feeds as a space */
-  white-space: nowrap;
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------- Long-form (blog) typography ---------- */
+
+.prose {
+  font-size: 1.075rem;
+  line-height: 1.8;
+  color: var(--color-foreground);
+
+  & > * + * {
+    margin-top: 1.25em;
+  }
+  & p {
+    margin: 0;
+  }
+  & p + p {
+    margin-top: 1.1em;
+  }
+  & h1,
+  & h2,
+  & h3,
+  & h4,
+  & h5,
+  & h6 {
+    margin-top: 2.2em;
+    margin-bottom: 0.6em;
+    color: var(--color-foreground);
+    scroll-margin-top: 6rem;
+  }
+  & h2 {
+    font-size: 1.75rem;
+  }
+  & h3 {
+    font-size: 1.45rem;
+  }
+  & h4 {
+    font-size: 1.3rem;
+    padding-left: 0.85rem;
+    border-left: 3px solid var(--color-secondary);
+  }
+  & h5,
+  & h6 {
+    font-size: 1.1rem;
+  }
+  & a {
+    color: var(--color-primary);
+    text-decoration: underline;
+    text-decoration-style: dashed;
+    text-decoration-color: var(--color-secondary);
+    text-underline-offset: 4px;
+    &:hover {
+      text-decoration-style: solid;
+    }
+  }
+  & ul,
+  & ol {
+    padding-left: 1.4em;
+  }
+  & ul {
+    list-style: square;
+  }
+  & ol {
+    list-style: decimal;
+  }
+  & li {
+    margin: 0.35em 0;
+    &::marker {
+      color: var(--color-primary);
+    }
+  }
+  & blockquote {
+    margin-inline: 0;
+    padding: 0.75rem 1.25rem;
+    border-left: 3px solid var(--color-primary);
+    background: var(--color-accent);
+    color: var(--color-accent-foreground);
+    font-size: 1.05em;
+  }
+  & :not(pre) > code {
+    font-family: var(--font-mono);
+    font-size: 0.86em;
+    padding: 0.15em 0.4em;
+    background: var(--color-accent);
+    color: var(--color-accent-foreground);
+    border: 1px dashed var(--color-border);
+  }
+  & pre {
+    position: relative;
+    padding: 1.1rem 1.25rem;
+    font-family: var(--font-mono);
+    font-size: 0.88rem;
+    line-height: 1.65;
+    overflow-x: auto;
+    border: 1px dashed var(--color-border);
+    border-radius: var(--radius-lg);
+    & code {
+      all: unset;
+      display: block;
+      min-width: max-content;
+    }
+  }
+  & img {
+    border: 1px dashed var(--color-border);
+  }
+  & hr {
+    margin-block: 2.5em;
+  }
+  & table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.95em;
+  }
+  & th,
+  & td {
+    border: 1px dashed var(--color-border);
+    padding: 0.5em 0.75em;
+  }
 }

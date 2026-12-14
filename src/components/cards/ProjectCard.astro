@@ -1,9 +1,7 @@
 ---
-import { Code } from "@lucide/astro";
+import { ArrowUpRight } from "@lucide/astro";
 
 import GithubIcon from "@/assets/github.svg";
-
-import { ExternalLinkIcon } from "@/icons/solid";
 
 export interface Props {
   title: string;
@@ -14,106 +12,83 @@ export interface Props {
   lastUpdated?: string;
 }
 
-const {
-  title,
-  description,
-  tech,
-  link,
-  github,
-  lastUpdated: lastUpdatedProp,
-} = Astro.props;
+const { title, description, tech, link, github, lastUpdated: lastUpdatedProp } = Astro.props;
 
 const lastUpdated = lastUpdatedProp ? new Date(lastUpdatedProp) : null;
+const host = (() => {
+  try {
+    return new URL(link).hostname.replace(/^www\./, "");
+  } catch {
+    return link;
+  }
+})();
 ---
 
-<style>
-  .card-ref {
-    transition: transform 0.2s ease-in-out;
-  }
+<article class="card card-interactive group !p-0 flex h-full flex-col">
+  <header class="flex items-center gap-3 border-b border-dashed border-border px-4 py-2.5">
+    <span class="window-dots flex items-center gap-1.5" aria-hidden="true">
+      <span></span><span></span><span></span>
+    </span>
+    <span class="font-mono text-[0.68rem] text-muted-foreground truncate">{host}</span>
+  </header>
 
-  .header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    border-color: var(--color-border);
-    position: relative;
-  }
+  <div class="flex flex-1 flex-col p-5">
+    <h3 class="flex items-start justify-between gap-3 text-lg font-medium">
+      <a href={link} target="_blank" rel="noopener noreferrer" class="stretched group-hover:text-primary transition-colors">
+        {title}
+      </a>
+      <ArrowUpRight class="mt-0.5 size-5 shrink-0 text-muted-foreground nudge group-hover:text-primary" aria-hidden="true" />
+    </h3>
+    <p class="mt-2 text-sm leading-relaxed text-muted-foreground">{description}</p>
 
-  .menuBar {
-    display: flex;
-    align-items: center;
-    gap: 4px;
-    position: absolute;
-    left: 6px;
-    top: 45%;
-    transform: translateY(-50%);
-  }
+    <ul class="mt-4 flex flex-wrap gap-1.5" aria-label="Tech stack">
+      {tech.map((t) => <li class="chip">{t}</li>)}
+    </ul>
 
-  .circle1,
-  .circle2,
-  .circle3 {
-    width: 8px;
-    height: 8px;
-    border-radius: 4px;
-    background: var(--color-secondary);
-    cursor: pointer;
-  }
-
-  .card-ref:hover .circle1 {
-    background: var(--color-red-500);
-  }
-  .card-ref:hover .circle3 {
-    background: var(--color-green-500);
-  }
-</style>
-<div class="card p-0 h-full flex flex-col card-ref">
-  <div class="header px-2 py-2 border-b">
-    <div class="menuBar">
-      <div class="circle1"></div>
-      <div class="circle2"></div>
-      <div class="circle3"></div>
-    </div>
-    <div class="size-1 opacity-0"></div>
-    <span class="!mb-0 second-font">{title}</span>
-    <a href={link} target="_blank" rel="noopener noreferrer">
-      <ExternalLinkIcon
-        client:load
-        size={18}
-        strokeColor="var(--color-primary)"
-        class="hover:cursor-pointer"
-      />
-    </a>
-  </div>
-  <div class="p-4 h-full flex flex-col">
-    <p class="mb-4 text-sm font-light">{description}</p>
-    <div class="flex items-center gap-1 mb-4 flex-wrap">
+    <div class="mt-auto flex items-center justify-between pt-5 text-xs text-muted-foreground">
+      <span class="font-mono">
+        {
+          lastUpdated
+            ? `Updated ${lastUpdated.toLocaleDateString("en-US", { year: "numeric", month: "short" })}`
+            : ""
+        }
+      </span>
       {
-        tech.map((t) => (
-          <span class="flex items-center gap-1 text-xs bg-accent text-accent-foreground p-1 px-2 border-dashed border border-border">
-            <Code class="size-3" />
-            {t}
-          </span>
-        ))
+        github && (
+          <a
+            href={github}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="relative z-10 inline-flex items-center gap-1.5 px-2 py-1 border border-dashed border-transparent hover:border-border hover:text-primary transition-colors"
+            aria-label={`${title} source on GitHub`}
+          >
+            <GithubIcon class="size-4" aria-hidden="true" /> Source
+          </a>
+        )
       }
     </div>
-    {
-      github && (
-        <div class="flex items-center justify-between mt-auto">
-          {lastUpdated ? (
-            <span class="text-xs second-font text-gray-400 hover:cursor-pointer">
-              Last updated on:{" "}
-              {lastUpdated.toLocaleDateString(undefined, {
-                year: "numeric",
-                month: "short",
-                day: "numeric",
-              })}
-            </span>
-          ) : null}
-          <a href={github} target="_blank" rel="noopener noreferrer">
-            <GithubIcon class="size-5 text-primary hover:cursor-pointer" />
-          </a>
-        </div>
-      )
-    }
   </div>
-</div>
+</article>
+
+<style>
+  .window-dots span {
+    width: 8px;
+    height: 8px;
+    border-radius: 9999px;
+    background: var(--color-secondary);
+    transition: background-color 0.25s ease;
+  }
+  .group:hover .window-dots span:nth-child(1) {
+    background: var(--color-red-500);
+  }
+  .group:hover .window-dots span:nth-child(3) {
+    background: var(--color-green-500);
+  }
+  /* Make the whole card clickable while keeping inner links usable */
+  .stretched::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+  }
+</style>

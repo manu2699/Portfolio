@@ -1,54 +1,111 @@
 ---
 export const prerender = true;
+import { getCollection } from "astro:content";
+import { ArrowRight } from "@lucide/astro";
+
 import Layout from "@/layouts/Layout.astro";
 import AboutCard from "@/components/cards/AboutCard.astro";
 import SkillsCard from "@/components/cards/SkillsCard.astro";
 import ExperienceCard from "@/components/cards/ExperienceCard.astro";
 import ProjectCard from "@/components/cards/ProjectCard.astro";
+import MoreProjectsCard from "@/components/cards/MoreProjectsCard.astro";
 import LinksCard from "@/components/cards/LinksCard.astro";
+import SectionHeading from "@/components/SectionHeading.astro";
+import FormattedDate from "@/components/FormattedDate.astro";
 
 import { LocationCard } from "@/components/solid/LocationCard";
 
 import { getGithubRepos } from "@/utils/github.ts";
 import { projects } from "@/utils/projects.ts";
+import { readingTime } from "@/utils/reading-time.ts";
 
 const repos = await getGithubRepos();
 const getRepoNameFromUrl = (githubUrl: string) =>
   new URL(githubUrl).pathname.substring(1).split("/")[1];
+
+const posts = (await getCollection("blog"))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+  .slice(0, 2);
 ---
 
-<Layout title="Maneesh - Portfolio" description="Personal portfolio of Maneesh">
-  <div class="grid grid-cols-3 md:grid-cols-12 gap-5">
-    <div class="col-span-3 md:col-span-8">
+<Layout
+  title="Maneesh | Software Engineer"
+  description="Maneesh is a frontend-heavy full-stack software engineer based in Chennai, building fast, reliable web apps."
+>
+  <!-- Intro -->
+  <div class="grid grid-cols-1 gap-5 md:grid-cols-12">
+    <div class="md:col-span-8 reveal">
       <AboutCard />
     </div>
-    <div class="col-span-2 md:col-span-3 w-full h-full">
-      <LocationCard client:load />
-    </div>
-    <div class="col-span-1">
+    <div class="flex flex-col gap-5 md:col-span-4 reveal" style="--d: 80ms">
+      <div class="flex-1"><LocationCard client:idle /></div>
       <LinksCard />
     </div>
-    <div class="col-span-3 md:col-span-7">
+
+    <div class="md:col-span-7 reveal" style="--d: 140ms">
       <ExperienceCard />
     </div>
-    <div class="col-span-3 md:col-span-5">
+    <div class="md:col-span-5 reveal" style="--d: 200ms">
       <SkillsCard />
     </div>
-    {
-      projects.map((project) => (
-        <div class="col-span-3 md:col-span-4">
+  </div>
+
+  <!-- Projects -->
+  <section id="projects" class="mt-16" aria-labelledby="projects-title">
+    <SectionHeading
+      label="Projects"
+      title="Things I've built"
+      id="projects-title"
+      href="https://github.com/manu2699"
+      hrefLabel="All on GitHub"
+    />
+    <div class="mt-7 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        projects.map((project) => (
           <ProjectCard
             title={project.title}
             description={project.description}
             tech={project.tech}
             link={project.link}
             github={project.github}
-            lastUpdated={
-              repos.get(getRepoNameFromUrl(project.github))?.pushed_at
-            }
+            lastUpdated={repos.get(getRepoNameFromUrl(project.github))?.pushed_at}
           />
-        </div>
-      ))
-    }
-  </div>
+        ))
+      }
+      <MoreProjectsCard />
+    </div>
+  </section>
+
+  <!-- Writing -->
+  {
+    posts.length > 0 && (
+      <section id="writing" class="mt-16" aria-labelledby="writing-title">
+        <SectionHeading
+          label="Writing"
+          title="Latest from the blog"
+          id="writing-title"
+          href="/blog"
+          hrefLabel="All posts"
+        />
+        <ul class="mt-7 grid grid-cols-1 gap-5 md:grid-cols-2">
+          {posts.map((post) => (
+            <li>
+              <a href={`/blog/${post.id}/`} class="card card-interactive group flex h-full flex-col gap-3">
+                <span class="flex items-center gap-3 font-mono text-[0.7rem] uppercase tracking-wider text-muted-foreground">
+                  <FormattedDate date={post.data.pubDate} />
+                  <span aria-hidden="true">·</span>
+                  {readingTime(post.body)} min read
+                </span>
+                <h3 class="text-xl font-medium group-hover:text-primary transition-colors">{post.data.title}</h3>
+                <p class="text-sm text-muted-foreground">{post.data.description}</p>
+                <span class="mt-auto inline-flex items-center gap-1.5 pt-2 text-sm text-primary">
+                  Read article <ArrowRight class="size-4 nudge-x" aria-hidden="true" />
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )
+  }
 </Layout>

@@ -1,0 +1,20 @@
+---
+import { ArrowRight } from "@lucide/astro";
+import GithubIcon from "@/assets/github.svg";
+---
+
+<a
+  href="https://github.com/manu2699?tab=repositories"
+  target="_blank"
+  rel="noopener noreferrer"
+  class="card card-interactive group flex h-full min-h-[14rem] flex-col items-start justify-between bg-transparent! border-primary/40"
+>
+  <GithubIcon class="size-8 text-primary" aria-hidden="true" />
+  <div>
+    <p class="second-font text-lg font-medium">More on GitHub</p>
+    <p class="mt-1 text-sm text-muted-foreground">Experiments, libraries and side quests.</p>
+    <span class="mt-4 inline-flex items-center gap-1.5 text-sm text-primary">
+      Browse repositories <ArrowRight class="size-4 nudge-x" aria-hidden="true" />
+    </span>
+  </div>
+</a>

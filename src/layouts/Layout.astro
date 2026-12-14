@@ -8,9 +8,11 @@ import Footer from "@/components/Footer.astro";
 export interface Props {
   title: string;
   description: string;
+  /** Narrow reading column for long-form pages */
+  narrow?: boolean;
 }
 
-const { title, description } = Astro.props;
+const { title, description, narrow = false } = Astro.props;
 ---
 
 <!doctype html>
@@ -19,14 +21,22 @@ const { title, description } = Astro.props;
     <BaseHead title={title} description={description} />
     <Analytics />
   </head>
-  <body class="bg-secondary dark:bg-primary text-primary dark:text-secondary">
+  <body>
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:bg-primary focus:text-primary-foreground focus:px-3 focus:py-2"
+      >Skip to content</a
+    >
     <Header />
-    <main class="mx-auto max-w-4xl p-6 pt-21 md:p-1 md:pt-20">
+    <main
+      id="main"
+      class:list={[
+        "mx-auto px-5 pt-24 pb-10 md:pt-28",
+        narrow ? "max-w-3xl" : "max-w-5xl",
+      ]}
+    >
       <slot />
     </main>
     <Footer />
-    <style is:global>
-      /* Add any global styles here */
-    </style>
   </body>
 </html>
