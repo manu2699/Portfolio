@@ -10,10 +10,9 @@ export interface Props {
   link: string;
   github?: string;
   lastUpdated?: string;
-  index?: number;
 }
 
-const { title, description, tech, link, github, lastUpdated: lastUpdatedProp, index } = Astro.props;
+const { title, description, tech, link, github, lastUpdated: lastUpdatedProp } = Astro.props;
 
 const lastUpdated = lastUpdatedProp ? new Date(lastUpdatedProp) : null;
 const host = (() => {
@@ -31,13 +30,6 @@ const host = (() => {
       <span></span><span></span><span></span>
     </span>
     <span class="font-mono text-[0.68rem] text-muted-foreground truncate">{host}</span>
-    {
-      typeof index === "number" && (
-        <span class="ml-auto font-mono text-[0.68rem] text-muted-foreground">
-          {String(index + 1).padStart(2, "0")}
-        </span>
-      )
-    }
   </header>
 
   <div class="flex flex-1 flex-col p-5">

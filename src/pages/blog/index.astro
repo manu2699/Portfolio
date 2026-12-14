@@ -11,10 +11,10 @@ const posts = (await getCollection("blog")).sort(
 );
 ---
 
-<Layout title="Blog — Maneesh" description="Notes on frontend engineering, React, and building for the web.">
+<Layout title="Blog | Maneesh" description="Notes on frontend engineering, React, and building for the web.">
   <div class="min-h-[70vh]">
     <header class="reveal border-b border-dashed border-border pb-8">
-      <span class="eyebrow"><span class="idx">{String(posts.length).padStart(2, "0")}</span> / Posts</span>
+      <span class="eyebrow">Blog</span>
       <h1 class="mt-3 text-4xl md:text-5xl font-semibold">Writing<span class="text-secondary">.</span></h1>
       <p class="mt-3 max-w-[55ch] text-muted-foreground">
         Mental models, patterns and lessons from building frontend-heavy products.

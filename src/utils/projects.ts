@@ -8,6 +8,22 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    title: "MacHands",
+    description:
+      "Makes an Android phone and a Mac work together the way an iPhone does: notification sync, shared clipboard, quick file drop and a fast phone file explorer.",
+    tech: ["Swift", "Kotlin", "Protobuf", "macOS", "Android"],
+    link: "https://github.com/manu2699/macHand",
+    github: "https://github.com/manu2699/macHand",
+  },
+  {
+    title: "proto-frames",
+    description:
+      "Generates clickable mid-fidelity wireframes from inside your AI agent, with feedback flowing back to the agent over MCP.",
+    tech: ["React", "Typescript", "MCP", "NPM"],
+    link: "https://www.npmjs.com/package/proto-frames",
+    github: "https://github.com/manu2699/proto-frame",
+  },
+  {
     title: "Nutrition Tracker",
     description:
       "Built a custom calorie & nutrient tracking app with fast local storage and offline support.",
@@ -24,26 +40,11 @@ export const projects: Project[] = [
     github: "https://github.com/manu2699/react-control-flow",
   },
   {
-    title: "Portfolio",
-    description: "The portfolio website you are currently viewing.",
-    tech: ["Astro", "Tailwind", "Bun", "Solid.js"],
-    link: "https://maneeshk.now.sh",
-    github: "https://github.com/manu2699/Portfolio",
-  },
-  {
     title: "Bingo",
     description:
       "To play Bingo online with friends along with some chatting options.",
     tech: ["MERN Stack", "Redis", "Socket.io"],
     link: "https://chatndbingo.onrender.com/",
     github: "https://github.com/manu2699/ChatndBingo",
-  },
-  {
-    title: "Covid Tracker",
-    description:
-      "A mobile app to track COVID-19 case trends in India, per-state breakdown, and visualizations.",
-    tech: ["React native", "D3.js"],
-    link: "https://w3devz.vercel.app/covid19tracker.html",
-    github: "https://github.com/manu2699/Covid_19_Tracker",
   },
 ];

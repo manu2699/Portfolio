@@ -1,18 +1,17 @@
 ---
 interface Props {
-  index: string;
   label: string;
   title: string;
   id?: string;
   href?: string;
   hrefLabel?: string;
 }
-const { index, label, title, id, href, hrefLabel } = Astro.props;
+const { label, title, id, href, hrefLabel } = Astro.props;
 ---
 
 <div class="flex items-end justify-between gap-4 border-b border-dashed border-border pb-3">
   <div>
-    <span class="eyebrow"><span class="idx">{index}</span> / {label}</span>
+    <span class="eyebrow">{label}</span>
     <h2 id={id} class="mt-2 text-2xl md:text-[1.75rem]">{title}</h2>
   </div>
   {

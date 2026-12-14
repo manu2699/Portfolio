@@ -10,7 +10,7 @@ type Props = CollectionEntry<"blog">["data"] & { slug: string; minutes: number }
 const { title, description, pubDate, updatedDate, slug, minutes } = Astro.props;
 ---
 
-<Layout title={`${title} — Maneesh`} description={description} narrow>
+<Layout title={`${title} | Maneesh`} description={description} narrow>
   <div id="read-progress" aria-hidden="true"></div>
   <article>
     <a href="/blog" class="group inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-primary transition-colors">
@@ -40,7 +40,7 @@ const { title, description, pubDate, updatedDate, slug, minutes } = Astro.props;
     <footer class="mt-16 card flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
       <div>
         <p class="second-font text-lg font-medium">Thanks for reading!</p>
-        <p class="text-sm text-muted-foreground">If this helped, tap the heart above — or say hi.</p>
+        <p class="text-sm text-muted-foreground">If this helped, tap the heart above, or say hi.</p>
       </div>
       <div class="flex gap-3">
         <a href="/blog" class="btn btn-ghost">More posts</a>

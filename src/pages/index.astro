@@ -29,7 +29,7 @@ const posts = (await getCollection("blog"))
 ---
 
 <Layout
-  title="Maneesh — Software Engineer"
+  title="Maneesh | Software Engineer"
   description="Maneesh is a frontend-heavy full-stack software engineer based in Chennai, building fast, reliable web apps."
 >
   <!-- Intro -->
@@ -53,7 +53,6 @@ const posts = (await getCollection("blog"))
   <!-- Projects -->
   <section id="projects" class="mt-16" aria-labelledby="projects-title">
     <SectionHeading
-      index="03"
       label="Projects"
       title="Things I've built"
       id="projects-title"
@@ -62,9 +61,8 @@ const posts = (await getCollection("blog"))
     />
     <div class="mt-7 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
       {
-        projects.map((project, i) => (
+        projects.map((project) => (
           <ProjectCard
-            index={i}
             title={project.title}
             description={project.description}
             tech={project.tech}
@@ -83,7 +81,6 @@ const posts = (await getCollection("blog"))
     posts.length > 0 && (
       <section id="writing" class="mt-16" aria-labelledby="writing-title">
         <SectionHeading
-          index="04"
           label="Writing"
           title="Latest from the blog"
           id="writing-title"
